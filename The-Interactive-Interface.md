@@ -1,7 +1,8 @@
-# Tutorial: The Interactive Interface
+# The Interactive Interface
 
 You can run the interactive interface with `run_pooltool`, which produces the following window:
 
+<img width="970" alt="image" src="https://user-images.githubusercontent.com/8688665/218008634-c335bc66-17d7-4d52-a616-76b0028d81ed.png">
 
 
 ## Start a game
@@ -49,25 +50,49 @@ cue_collision = 1
 
 * `floor` - Whether to render the room’s floor
 
-[Image: image.png][Image: image.png]
+<img width="876" alt="image" src="https://user-images.githubusercontent.com/8688665/218008722-74e21c4d-a2f3-4b8e-bc83-a54f3eb531a4.png">
+
+<img width="876" alt="image" src="https://user-images.githubusercontent.com/8688665/218008770-6da0eac4-d54e-40ee-b8c4-54690a70aff2.png">
+
 * `room` - Whether to render the room
 
-[Image: image.png][Image: image.png]
+<img width="876" alt="image" src="https://user-images.githubusercontent.com/8688665/218008824-6195dd0a-d8c8-41a8-be01-9e376170603c.png">
+
+<img width="876" alt="image" src="https://user-images.githubusercontent.com/8688665/218008865-fd40d4df-afb2-4b05-9e93-9753de6699c3.png">
+
+
 * `table` - Whether to render the table model. If set to `0`, the table model will be replaced with a boring planar surface.
 
-[Image: image.png][Image: image.png]
+<img width="876" alt="image" src="https://user-images.githubusercontent.com/8688665/218008924-615a33e5-4da3-4756-8f01-4202931c9c3d.png">
+
+<img width="876" alt="image" src="https://user-images.githubusercontent.com/8688665/218008956-6f60e1f6-ad8b-4e61-a19a-251f3d1cb6dc.png">
+
 * `shader` - Makes everything beautiful (look at the balls):
 
-[Image: image.png][Image: image.png]
+<img width="876" alt="image" src="https://user-images.githubusercontent.com/8688665/218009015-88d7e682-6a4e-41e3-88d1-1e1683345f78.png">
+
+<img width="876" alt="image" src="https://user-images.githubusercontent.com/8688665/218009049-49400d98-0efc-4d04-81b7-6e2d1afcd117.png">
+
 * `lights` - Whether to render lights. Without this, everything is equally bright with a very cartoony vibe.
 
-[Image: image.png][Image: image.png]
+<img width="876" alt="image" src="https://user-images.githubusercontent.com/8688665/218009121-4b778288-bc18-490f-88c9-a8e30884e2e0.png">
+
+
+<img width="876" alt="image" src="https://user-images.githubusercontent.com/8688665/218009145-17bf9eb0-3cbf-4e5e-ba0a-7e5475bb40f3.png">
+
 * `shadows` - This is a rather inconsequential parameter. It controls whether the room’s objects can cast shadows, but doesn’t control cushion and ball shadows. Keep it at `0` or your frame rate may suffer.
 
-[Image: image.png][Image: image.png]
+<img width="876" alt="image" src="https://user-images.githubusercontent.com/8688665/218009181-70571815-b604-4a6f-a8e6-474ec6cfe2d0.png">
+
+<img width="876" alt="image" src="https://user-images.githubusercontent.com/8688665/218009199-1859ce68-deec-40f9-9f93-bf7d666191bc.png">
+
 * `physical_based_rendering` - This is more expensive than it’s worth, but it does give a nice touch of realism (compare the glare off the floor). Keep this to `0`.
 
-[Image: image.png][Image: image.png]If you’re noticing your FPS (in the top right corner) is significantly less than the target FPS (default 60), your graphics are probably too high. I can reliably run at 60 FPS using the config file I pasted above.
+<img width="876" alt="image" src="https://user-images.githubusercontent.com/8688665/218009262-0dbcd950-ea00-4cb1-b0e2-6bc0b2a43250.png">
+
+<img width="876" alt="image" src="https://user-images.githubusercontent.com/8688665/218009285-6604e839-0b56-408e-847c-0c2a5a3d1251.png">
+
+If you’re noticing your FPS (in the top right corner) is significantly less than the target FPS (default 60), your graphics are probably too high. I can reliably run at 60 FPS using the config file I pasted above.
 
 ## Define a custom table
 
@@ -80,18 +105,10 @@ Maybe you want to create a custom table. For example, let’s make a square tabl
 5. Click [*Save*].
 
 You can now go back to the prior menu (click the arrow in the top left), select the table named “square” and then click [*Play now*]. You should have a square table:
-[Image: image.png]
+
+
+<img width="1156" alt="image" src="https://user-images.githubusercontent.com/8688665/218009395-f43c70cd-041f-47fd-9b67-f36141b2c3a7.png">
+
 This table doesn’t have a corresponding 3D model, so it renders as a simple plane. The only table with a model is called *7_foot* (it is a nearly perfect replica of my own table 😄).
 
 If you open up `./pooltool/config/tables` you can see the new table you’ve created.
-
-
-## **Conclusion**
-
-Thanks [Evan Kiefl](https://quip.com/eGNAEAj1Qux)! Was able to run the game, played a few games, missed many balls and honestly quite sucked :) but that got me starting quite nicely :)
-
-Awesome [ido david](https://quip.com/WKcAEA2iqX7). You are now almost certainly the second best pooltool user. Next lesson will be more technical and will discuss the codebase. By the way, the physics does not include cut- or spin-induced throw (both are effects of ball-ball friction) which you consciously or subconsciously account for when playing real pool. What I’m saying is, if you play too much of this, it might throw you off your real pool game!
-
-[Evan Kiefl](https://quip.com/eGNAEAj1Qux) Proud to be the second best pooltool user :) I did a first going-over-the-code session yesterday, didn’t fully understand the code flow yet. I think though that I can hack a setup of a table with a few balls on it to start trying to calculate shotmaking angles and speeds. Going to give it a go on the weekend, so I’m ready for a technical lesson :)
-
-[ido david](https://quip.com/WKcAEA2iqX7) Ok nice. Yeah I’ll try and have something for you by the weekend.

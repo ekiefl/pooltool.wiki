@@ -1,1 +1,1 @@
-Test.
+This is the pooltool wiki. Check the sidebar for tutorials.

@@ -1,5 +1,3 @@
-# The Interactive Interface
-
 You can run the interactive interface with `run_pooltool`, which produces the following window:
 
 <img width="970" alt="image" src="https://user-images.githubusercontent.com/8688665/218008634-c335bc66-17d7-4d52-a616-76b0028d81ed.png">

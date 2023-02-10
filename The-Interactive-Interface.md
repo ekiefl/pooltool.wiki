@@ -11,7 +11,7 @@ Select [*New Game*] → [*Play now*]. Or, you can just press *n* on your keyboar
 
 The first thing you should do is press *h* to toggle some brief instructions. They are pretty bare, but hopefully they can get you started. Make sure you can:
 
-1. **Rotate the camera**. **** Just move the mouse. The camera will rotate around the cue ball.
+1. **Rotate the camera**. Just move the mouse. The camera will rotate around the cue ball.
 2. **Zoom the camera**. If you *click-and-drag* the mouse up and down, the camera zooms in and out.
 3. **Pan the camera**. Normally the camera is focused on the cue ball. But whenever you **hold** *v*, you enter *view* mode. In view mode, mouse movement changes the point that the camera is focused on. This point is marked with a small red dot. To return focus to the cue ball, press *a*, which puts you back to *aim* mode.
 4. **Apply english**. In aim mode, **hold** *e* to apply english. Your mouse movements will change the point at which you contact the cue ball.

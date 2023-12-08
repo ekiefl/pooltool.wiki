@@ -1,1 +1,1 @@
-This is the pooltool wiki. Check the sidebar for tutorials.
+This is the pooltool wiki. Check the **sidebar** for tutorials --->

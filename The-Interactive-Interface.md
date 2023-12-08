@@ -12,15 +12,38 @@ Select [*New Game*] → [*Play now*]. Or, you can just press *n* on your keyboar
 The first thing you should do is press *h* to toggle some brief instructions. They are pretty bare, but hopefully they can get you started. Make sure you can:
 
 1. **Rotate the camera**. Just move the mouse. The camera will rotate around the cue ball.
+
+![aim](https://github.com/ekiefl/pooltool/assets/8688665/a64b0826-b8af-4b26-b564-c26c44964e2e)
+
 2. **Zoom the camera**. If you *click-and-drag* the mouse up and down, the camera zooms in and out.
+
+![zoom](https://github.com/ekiefl/pooltool/assets/8688665/abbb4696-a627-44ab-b0e0-45484947f9f8)
+
 3. **Pan the camera**. Normally the camera is focused on the cue ball. But whenever you **hold** *v*, you enter *view* mode. In view mode, mouse movement changes the point that the camera is focused on. This point is marked with a small red dot. To return focus to the cue ball, press *a*, which puts you back to *aim* mode.
-4. **Apply english**. In aim mode, **hold** *e* to apply english. Your mouse movements will change the point at which you contact the cue ball.
-5. **Take a shot**. In aim mode, whenever you **hold** *s*, you enter *stroke* mode. In stroke mode, your mouse movements control the cue stick. Pull the cue back by moving the mouse down. Then smoothly move your mouse forward until the cue hits the cue ball. Make sure you follow through.
-6. **Watch a shot**. Your shot will play in loop. This is called *shot mode*. While the shot plays, you can move the camera around with the controls I already mentioned. To pause the shot, press *space*. To resume, press *space* again. To slow the shot down, press *down arrow*. To speed the shot up, press *up arrow*.
-7. **Undo a shot**. If you’re in shot mode and would like to take the shot again, press *z* (think: undo). You will be brought back to aim mode.
-8. **Advance to next shot**. If you’re in shot mode and would like to advance to the next shot, press *a*, to bring you to aim mode.
-9. **Grab a ball**. In aim mode, you can **hold** *g* to enter *grab mode*. In grab mode, you can select any ball to move by moving your mouse. The highlighted ball will float up and down in the air. To select the ball, click once. Now, moving the mouse will move the ball. To confirm the movement, click again, then release *g.*
-10. **Exit**. Press *escape* to be brought back to the menu.
+
+![pan](https://github.com/ekiefl/pooltool/assets/8688665/24be54b0-1082-4289-a2a4-02e93eb4a0e8)
+
+4. **Apply english**. In aim mode or view mode, **hold** *e* to apply english. Your mouse movements will change the point at which you contact the cue ball.
+
+![english](https://github.com/ekiefl/pooltool/assets/8688665/d75a7f6c-2132-4baa-8f90-299a95d0bc61)
+
+5. **Change shot power**. In aim or view mode, you can control the speed of the shot by **holding** *x*. Your mouse movements up and down will control the power meter in the bottom right corner. To take a shot with the defined power, press *spacebar*. If you stroke the ball manually (see next step), controlling the power does nothing.
+
+![power](https://github.com/ekiefl/pooltool/assets/8688665/3056b2ff-7ec3-43e6-b8bb-b13ac6a15287)
+
+6. **Take a shot**. As mentioned above, you can take a shot with the currently defined power by pressing *spacebar*. But you can also manually take a shot by **holding** s when in aim or view mode, which will bring you into *stroke mode*. In stroke mode, your mouse movements control the cue stick. Pull the cue back by moving the mouse down. Then smoothly move your mouse forward until the cue hits the cue ball. Make sure you follow through. The faster you stroke, the harder the shot.
+
+![stroke](https://github.com/ekiefl/pooltool/assets/8688665/6443d409-105a-4e73-ae02-560b3413f409)
+
+7. **Watch a shot**. The shot will unfold in front of you. This is called *shot mode*. While the shot plays, you can move the camera around with the controls I already mentioned. To pause the shot, press *space*. When paused, you can manually advance forward and backwards with *right arrow* and *left arrow*. To resume, press *space* again. You can change the speed of the replay with *up arrow* and *down arrow*. To loop the shot replay, press *r* (to end the replay looped replay, enter aim mode by pressing *a*). Finally, you can cycle through all historical shots pressing *p* (previous shot) and *n* (next shot) -- return to current shot by pressing *a*.
+
+8. **Undo a shot**. If you’re in shot mode and would like to take the shot again, press *z* (think: undo). If you're unhappy with your shot, be sure to press *z* before the shot terminates, otherwise you won't get another chance! 
+
+9. **Grab a ball**. In aim mode, you can **hold** *g* to enter *grab mode*. In grab mode, you can select any ball to move by moving your mouse. The highlighted ball will float up and down in the air. To select the ball, click once. Now, moving the mouse will move the ball. To confirm the movement, click again, then release *g*. This only works if the game mode allows you to move the ball.
+
+10. **Call shot**. In aim mode, you can **hold** *g* to enter *grab mode*. In grab mode, you can select any ball to move by moving your mouse. The highlighted ball will float up and down in the air. To select the ball, click once. Now, moving the mouse will move the ball. To confirm the movement, click again, then release *g*. This is only relevant if the game mode requires you to call shot.
+
+11. **Exit**. Press *escape* to be brought back to the menu.
 
 Make sure you play a game or two to get comfortable with the controls. We will use this interface more than you think.
 
@@ -75,7 +98,6 @@ cue_collision = 1
 
 <img width="876" alt="image" src="https://user-images.githubusercontent.com/8688665/218009121-4b778288-bc18-490f-88c9-a8e30884e2e0.png">
 
-
 <img width="876" alt="image" src="https://user-images.githubusercontent.com/8688665/218009145-17bf9eb0-3cbf-4e5e-ba0a-7e5475bb40f3.png">
 
 * `shadows` - This is a rather inconsequential parameter. It controls whether the room’s objects can cast shadows, but doesn’t control cushion and ball shadows. Keep it at `0` or your frame rate may suffer.
@@ -91,22 +113,3 @@ cue_collision = 1
 <img width="876" alt="image" src="https://user-images.githubusercontent.com/8688665/218009285-6604e839-0b56-408e-847c-0c2a5a3d1251.png">
 
 If you’re noticing your FPS (in the top right corner) is significantly less than the target FPS (default 60), your graphics are probably too high. I can reliably run at 60 FPS using the config file I pasted above.
-
-## Define a custom table
-
-Maybe you want to create a custom table. For example, let’s make a square table.
-
-1. Select [*New Game*] → [*New table*].
-2. Change [*Type*] to *billiard*. This means the table will have no pockets (and therefore all pocket-related parameters do nothing).
-3. Change [*length*] and [*width*] to 1 (units are meters).
-4. [*Name]* the table “square”. Press enter to confirm the selection.
-5. Click [*Save*].
-
-You can now go back to the prior menu (click the arrow in the top left), select the table named “square” and then click [*Play now*]. You should have a square table:
-
-
-<img width="1156" alt="image" src="https://user-images.githubusercontent.com/8688665/218009395-f43c70cd-041f-47fd-9b67-f36141b2c3a7.png">
-
-This table doesn’t have a corresponding 3D model, so it renders as a simple plane. The only table with a model is called *7_foot* (it is a nearly perfect replica of my own table 😄).
-
-If you open up `./pooltool/config/tables` you can see the new table you’ve created.

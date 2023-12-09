@@ -1,3 +1,9 @@
+You can run the interactive interface with `run_pooltool`, which produces the following window:
+
+<img width="970" alt="image" src="https://user-images.githubusercontent.com/8688665/218008634-c335bc66-17d7-4d52-a616-76b0028d81ed.png">
+
+Select [*New Game*] → [*Play now*]. Or, you can just press *n* on your keyboard.
+
 The first thing you should do is press *h* to toggle some brief instructions. They are pretty bare, but hopefully they can get you started. Make sure you can:
 
 1. **Rotate the camera**. Just move the mouse. The camera will rotate around the cue ball.

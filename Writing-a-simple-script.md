@@ -1,10 +1,6 @@
-## Introduction
-
 What does the pooltool API look like? What if you want to construct and simulate shots from within a script rather than through the interactive interface?
 
 That’s the theme of this lesson: How can we use the modules and objects of pooltool to construct, simulate, and visualize a shot?
-
-## Construct a script that simulates a shot
 
 Let's focus our attention on the *simulation* and essentially ignore how visualization and interaction work. So let’s start with a very basic script that sets up a `System` and then evolves the system state from the moment the cue ball is struck (t_i​) to the moment the last ball stops rolling (t_f​):
 

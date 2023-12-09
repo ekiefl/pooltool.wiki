@@ -14,13 +14,16 @@ Let's focus our attention on the *simulation* and essentially ignore how visuali
 
 import pooltool as pt
 
+# This ballset determines the appearance of the balls
+ballset = pt.get_ball_set("pooltool_pocket")
+
 # Create a system
 shot = pt.System(
-    table=pt.PocketTable(model_name="7_foot"),
-    cue=pt.Cue(),
+    table=pt.Table.default(pt.TableType.POCKET),
+    cue=pt.Cue.default(),
     balls={
-        "cue": pt.Ball("cue", xyz=[0.5, 1]),
-        "1": pt.Ball("1", xyz=[0.16, 1.4]),
+        "cue": pt.Ball.create("cue", xy=[0.5, 1], ballset=ballset),
+        "1": pt.Ball.create("1", xy=[0.16, 1.4], ballset=ballset),
     },
 )
 
@@ -32,36 +35,28 @@ assert shot.get_system_energy() == 0
 
 # Let's set the cue-stick parameters. Let's strike the cue ball with a strike of 1.5m/s
 # (V0), with bottom english (b), a bit of left spin (a), and a level cue (theta)
-shot.cue.set_state(
-    cueing_ball=shot.balls["cue"],
+shot.strike(
+    cue_ball_id="cue",
     V0=1.5,
     b=-0.1,
     a=0.2,
     theta=0,
 )
 
-# The direction of the shot (phi) is still the default of 0
+# But we're not done... The direction of the shot (phi) is still the default of 0
 assert shot.cue.phi == 0
 
-# So let's Aim at the 1-ball, with a 30 degree cut to the left
-shot.cue.aim_at_ball(ball=shot.balls["1"], cut=-30)
+# Let's change that, by aiming at the 1-ball with a 30 degree cut to the left
+shot.strike(phi=pt.aim.at_ball(shot, "1", cut=-30))
 
-# Now the direction is set!
+# Now the direction is set, in addition to the other parameters!
 assert shot.cue.phi != 0
 
-# The energy of the system is still zero though, because we haven't struck the cue ball,
-# we've only set the parameters that we would like to use.
+# The energy of the system is still zero though, because we haven't simulated the shot
 assert shot.get_system_energy() == 0
 
-# Let's strike the cue ball, giving the system some initial energy
-shot.cue.strike()
-assert shot.get_system_energy() > 0
-
-# The shot hasn't been simulated yet, so time doesn't exist
-assert shot.t is None
-
 # Let's simulate the shot
-shot.simulate()
+pt.simulate(shot, inplace=True)
 
 # The shot has been simulated. Here are the series of events that took place:
 print(shot.events)
@@ -74,13 +69,12 @@ interface.show(shot)
 # the code above
 ```
 
-
-As you can see, most of the lines in the above script are spent creating a `System` and setting up the initial system state. We create a dictionary of balls, a table, and a cue, pop them into a new `System` that we call `shot`, and then set the cue parameters and strike the cue ball.
+As you can see, most of the lines in the above script are spent creating a `System` and setting up the initial system state. We create a dictionary of balls, a table, and a cue, plop them into a new `System` that we call `shot`, and then set the cue parameters.
 
 The real magic happens in this line:
 
 ```
-shot.simulate()
+pt.simulate(shot, inplace=True)
 ```
 
 This method essentially populates `shot` with all of the events that took place and a history of the system state (*i.e.* the ball trajectories as a function of time). The way it does this is with the *continuous event-based shot evolution algorithm*. I won’t jump into the full details, but you should read up on the algorithm by reading the following sections of the second blog (they are brief):

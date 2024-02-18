@@ -1,5 +1,5 @@
-# Table of Contents
+# Notice
 
-- [Controls](https://github.com/ekiefl/pooltool/wiki/Controls)
-- [Graphics Settings](https://github.com/ekiefl/pooltool/wiki/Graphics-Settings)
-- [Writing a Simple Script](https://github.com/ekiefl/pooltool/wiki/Writing-a-Simple-Script)
+This contents of this wiki are no longer.
+
+For pooltool resources, visit the [official pooltool docs](https://pooltool.readthedocs.io/en/latest/).
